@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REN — SHONUFFCALEB COACHING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090A;--card:#0F1008;--card2:#141508;
+  --border:#252810;--text:#D8D0B8;--sub:#606040;
+  --olive:#6A7030;--olive2:#8A9040;--olive3:#B0B860;
+  --red:#B81820;--red2:#E02030;--red3:#FF3040;
+  --khaki:#A0904A;--khaki2:#C0B060;--tan:#E8D890;
+  --dark:#060708;--dim:#181A10;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* MILITARY GRID */
+.mil-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+background-image:linear-gradient(rgba(106,112,48,0.04) 1px,transparent 1px),
+linear-gradient(90deg,rgba(106,112,48,0.04) 1px,transparent 1px);
+background-size:30px 30px}
+
+/* DIAGONAL SLASH */
+.slash-bg{position:fixed;top:0;right:0;width:40%;height:100%;pointer-events:none;z-index:0;
+background:linear-gradient(135deg,transparent 50%,rgba(184,24,32,0.04) 100%)}
+
+/* CORNER MARKS */
+.corner-mark{position:fixed;pointer-events:none;z-index:0;width:40px;height:40px;opacity:0.15}
+
+/* HEADER */
+header{position:relative;z-index:10;border-bottom:3px solid var(--red)}
+.mil-top{background:var(--card2);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub)}
+.mil-status{color:var(--olive2);display:flex;align-items:center;gap:6px}
+.mil-dot{width:6px;height:6px;background:var(--olive2);border-radius:50%}
+.hero-block{background:var(--card);padding:20px 16px;position:relative;overflow:hidden}
+.hero-block::after{content:'';position:absolute;top:0;right:0;bottom:0;width:4px;background:var(--red)}
+.unit-badge{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:var(--text);font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:4px;padding:4px 12px;margin-bottom:14px}
+.unit-badge::before{content:'◈';color:white}
+.hero-name{font-family:'Black Han Sans',sans-serif;font-size:clamp(58px,19vw,96px);line-height:.82;letter-spacing:4px;color:var(--tan);text-shadow:3px 3px 0 rgba(184,24,32,0.3)}
+.hero-rank{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--olive2);margin-top:8px}
+.hero-mission{font-size:13px;letter-spacing:2px;color:var(--sub);margin-top:4px;text-transform:uppercase;font-weight:700}
+
+/* MISSION BRIEFING */
+.mission-bar{background:var(--red);padding:10px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+.mb-stat{text-align:center}
+.mb-n{font-family:'Black Han Sans',sans-serif;font-size:22px;color:var(--tan)}
+.mb-l{font-family:'Share Tech Mono',monospace;font-size:7px;color:rgba(255,255,255,0.6);letter-spacing:2px;margin-top:1px}
+
+/* TABS */
+.tabs{display:flex;border-bottom:2px solid var(--border);background:var(--dark);position:sticky;top:0;z-index:100;overflow-x:auto}
+.tab{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:4px;color:var(--sub);padding:12px 16px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;transition:color .2s;text-transform:uppercase}
+.tab.on{color:var(--tan);border-color:var(--red)}
+.tab-panel{display:none;padding:16px;animation:briefIn .3s ease forwards}
+.tab-panel.on{display:block}
+@keyframes briefIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+/* INTEL BLOCKS */
+.intel{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--olive);margin-bottom:10px}
+.intel.red{border-left-color:var(--red)}
+.intel.khaki{border-left-color:var(--khaki)}
+.intel-header{background:var(--card2);padding:8px 14px;border-bottom:1px solid var(--border);font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.intel-header::before{content:'[INTEL]';color:var(--olive2)}
+.intel-body{padding:14px}
+
+/* STAT ROW */
+.stat-mil{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--border);margin-bottom:12px}
+.sm{background:var(--card);padding:14px;position:relative}
+.sm::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--olive)}
+.sm:nth-child(2)::after{background:var(--red)}
+.sm:nth-child(3)::after{background:var(--khaki)}
+.sm:nth-child(4)::after{background:var(--olive2)}
+.sm-n{font-family:'Black Han Sans',sans-serif;font-size:30px;color:var(--tan)}
+.sm-l{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:3px;color:var(--sub);margin-top:2px}
+
+/* FIELD OPS */
+.field-op{background:var(--card);border:1px solid var(--border);margin-bottom:10px}
+.fo-header{background:var(--card2);padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.fo-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;letter-spacing:3px;color:var(--text);text-transform:uppercase}
+.fo-badge{background:var(--olive);color:var(--bg);font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:2px;padding:3px 8px}
+.exercise-mil{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--dim)}
+.exercise-mil:last-child{border-bottom:none}
+.em-check{width:18px;height:18px;border:1px solid var(--border);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .15s}
+.em-check.done{background:var(--olive);border-color:var(--olive);color:var(--bg)}
+.em-name{flex:1;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.em-note{font-size:10px;color:var(--sub);font-weight:400;text-transform:none;letter-spacing:0;margin-top:2px}
+.em-sets{font-family:'Black Han Sans',sans-serif;font-size:18px;color:var(--red2)}
+.em-load{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--sub);text-align:right;margin-top:2px}
+
+/* SUPPLY LINE */
+.supply-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-bottom:14px}
+.sg{background:var(--card);padding:14px 8px;text-align:center;border-top:2px solid var(--olive)}
+.sg:nth-child(2){border-color:var(--red)}
+.sg:nth-child(3){border-color:var(--khaki)}
+.sg:nth-child(4){border-color:var(--sub)}
+.sg-n{font-family:'Black Han Sans',sans-serif;font-size:24px;color:var(--tan)}
+.sg-l{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+
+/* RATIONS */
+.ration{background:var(--card);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border-left:3px solid var(--olive)}
+.ration:nth-child(2){border-color:var(--red)}
+.ration:nth-child(3){border-color:var(--khaki)}
+.ration:nth-child(4){border-color:var(--sub)}
+.ration:nth-child(5){border-color:var(--olive2)}
+.r-name{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.r-desc{font-size:11px;color:var(--sub);margin-top:2px}
+.r-time{font-family:'Black Han Sans',sans-serif;font-size:20px;color:var(--olive2)}
+
+/* RECIPE */
+.recipe-mil{background:var(--card);border:1px solid var(--border);margin-bottom:12px}
+.rm-top{background:var(--card2);padding:14px;border-bottom:1px solid var(--border);border-top:3px solid var(--red)}
+.rm-name{font-family:'Black Han Sans',sans-serif;font-size:20px;letter-spacing:3px;color:var(--tan)}
+.rm-class{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--sub);margin-top:4px}
+.rm-macros{display:flex;gap:14px;margin-top:10px}
+.rm-mac{display:flex;flex-direction:column}
+.rm-n{font-family:'Black Han Sans',sans-serif;font-size:18px;color:var(--olive2)}
+.rm-l{font-size:8px;letter-spacing:2px;color:var(--sub)}
+.rm-body{padding:14px}
+.rm-ing-title{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--sub);margin-bottom:8px}
+.rm-item{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--dim);font-size:12px;letter-spacing:1px}
+.rm-method{font-size:12px;color:var(--sub);line-height:1.75;margin-top:12px}
+
+/* CHECK-IN */
+.ci-mil{margin-bottom:18px}
+.ci-label-mil{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:4px;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:8px;text-transform:uppercase}
+.ci-score-mil{color:var(--olive2)}
+.ci-slider-mil{width:100%;appearance:none;height:3px;background:var(--dim);outline:none}
+.ci-slider-mil::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--olive);cursor:pointer;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ci-area-mil{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;padding:12px;resize:none;outline:none;min-height:80px;letter-spacing:1px}
+.btn-mil{width:100%;background:var(--red);color:var(--text);font-family:'Black Han Sans',sans-serif;font-size:18px;letter-spacing:6px;padding:16px;border:none;cursor:pointer;margin-top:14px;transition:background .2s;text-transform:uppercase}
+.btn-mil:hover{background:var(--red2)}
+</style>
+</head>
+<body>
+
+<div class="mil-grid"></div>
+<div class="slash-bg"></div>
+
+<header>
+  <div class="mil-top">
+    <div class="mil-status"><div class="mil-dot"></div>SHONUFFCALEB COACHING · FIELD UNIT</div>
+    <div>MISSION STATUS :: ACTIVE</div>
+  </div>
+  <div class="hero-block">
+    <div class="unit-badge">STRENGTH UNIT · HOUSTON TX</div>
+    <div class="hero-name">REN</div>
+    <div class="hero-rank">SOLDIER ID :: REN_GARCIA :: PHASE_02 :: WEEK_05</div>
+    <div class="hero-mission">Strength Build · 5 Days · Powerlifting Focus</div>
+  </div>
+  <div class="mission-bar">
+    <div class="mb-stat"><div class="mb-n">19</div><div class="mb-l">Day Streak</div></div>
+    <div class="mb-stat"><div class="mb-n">64</div><div class="mb-l">Sessions</div></div>
+    <div class="mb-stat"><div class="mb-n">17</div><div class="mb-l">PRs Hit</div></div>
+    <div class="mb-stat"><div class="mb-n">5</div><div class="mb-l">Wks Left</div></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab on" onclick="sw(this,'home')">Mission</div>
+  <div class="tab" onclick="sw(this,'training')">Field Ops</div>
+  <div class="tab" onclick="sw(this,'nutrition')">Supply</div>
+  <div class="tab" onclick="sw(this,'recipes')">Rations</div>
+  <div class="tab" onclick="sw(this,'checkin')">Report</div>
+</div>
+
+<div id="home" class="tab-panel on">
+  <div class="stat-mil">
+    <div class="sm"><div class="sm-n">19</div><div class="sm-l">Day Streak</div></div>
+    <div class="sm"><div class="sm-n">64</div><div class="sm-l">Sessions</div></div>
+    <div class="sm"><div class="sm-n">+22kg</div><div class="sm-l">Squat this phase</div></div>
+    <div class="sm"><div class="sm-n">+15kg</div><div class="sm-l">Deadlift this phase</div></div>
+  </div>
+  <div class="intel red">
+    <div class="intel-header">COMMANDER TRANSMISSION :: CALEB</div>
+    <div class="intel-body" style="font-size:14px;color:var(--sub);line-height:1.75">
+      Ren — your strength numbers from week 4 are elite. Squat up 22kg since phase start, deadlift up 15kg. This is what consistency does. <strong style="color:var(--text)">Do not touch the programme.</strong> Week 5 we hold the same weights, same volume — the adaptation is still happening. Next week we push. Trust the process.
+    </div>
+  </div>
+  <div class="intel">
+    <div class="intel-header">WEEK 5 DIRECTIVES</div>
+    <div class="intel-body">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px;font-size:14px;color:var(--sub);letter-spacing:1px;text-transform:uppercase"><span style="color:var(--red)">◈</span> 5 sessions — Mon Tue Thu Fri Sat</div>
+        <div style="display:flex;gap:10px;font-size:14px;color:var(--sub);letter-spacing:1px;text-transform:uppercase"><span style="color:var(--olive)">◈</span> 2,900 kcal — surplus maintained</div>
+        <div style="display:flex;gap:10px;font-size:14px;color:var(--sub);letter-spacing:1px;text-transform:uppercase"><span style="color:var(--khaki)">◈</span> 210g protein — non-negotiable</div>
+        <div style="display:flex;gap:10px;font-size:14px;color:var(--sub);letter-spacing:1px;text-transform:uppercase"><span style="color:var(--olive2)">◈</span> Sleep 8h — recovery is training</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="training" class="tab-panel">
+  <div class="field-op">
+    <div class="fo-header"><div class="fo-name">Monday — Squat Focus</div><div class="fo-badge">PRIORITY</div></div>
+    <div class="exercise-mil"><div class="em-check done">✓</div><div><div class="em-name">Back Squat</div><div class="em-note">Belt on for working sets. 3-second eccentric.</div></div><div style="text-align:right"><div class="em-sets">5×5</div><div class="em-load">@130kg</div></div></div>
+    <div class="exercise-mil"><div class="em-check done">✓</div><div><div class="em-name">Pause Squat</div><div class="em-note">3-second pause at bottom — control the hole</div></div><div style="text-align:right"><div class="em-sets">3×4</div><div class="em-load">@100kg</div></div></div>
+    <div class="exercise-mil"><div class="em-check"></div><div><div class="em-name">Leg Press</div><div class="em-note">High foot placement. Do not lock out fully.</div></div><div style="text-align:right"><div class="em-sets">4×10</div><div class="em-load">@200kg</div></div></div>
+    <div class="exercise-mil"><div class="em-check"></div><div><div class="em-name">Nordic Curl</div><div class="em-note">Eccentric only — 4 seconds down</div></div><div style="text-align:right"><div class="em-sets">3×6</div></div></div>
+    <div class="exercise-mil"><div class="em-check"></div><div><div class="em-name">Plank Variations</div><div class="em-note">Core work for squat stability</div></div><div style="text-align:right"><div class="em-sets">3×45s</div></div></div>
+  </div>
+  <div class="field-op">
+    <div class="fo-header"><div class="fo-name">Tuesday — Bench Focus</div><div class="fo-badge">UPPER</div></div>
+    <div class="exercise-mil"><div class="em-check"></div><div><div class="em-name">Barbell Bench Press</div><div class="em-note">Leg drive, arch controlled, full ROM</div></div><div style="text-align:right"><div class="em-sets">5×5</div><div class="em-load">@105kg</div></div></div>
+    <div class="exercise-mil"><div class="em-check"></div><div><div class="em-name">Close Grip Bench</div><div class="em-note">Tricep accessory — elbows tucked</div></div><div style="text-align:right"><div class="em-sets">4×6</div><div class="em-load">@85kg</div></div></div>
+    <div class="exercise-mil"><div class="em-check"></div><div><div class="em-name">Weighted Dip</div><div class="em-note">Slight forward lean for chest activation</div></div><div style="text-align:right"><div class="em-sets">3×8</div><div class="em-load">+20kg</div></div></div>
+    <div class="exercise-mil"><div class="em-check"></div><div><div class="em-name">Cable Row (heavy)</div><div class="em-note">Balance the pressing — back is armour</div></div><div style="text-align:right"><div class="em-sets">4×8</div></div></div>
+  </div>
+</div>
+
+<div id="nutrition" class="tab-panel">
+  <div class="supply-grid">
+    <div class="sg"><div class="sg-n">2,900</div><div class="sg-l">Calories</div></div>
+    <div class="sg"><div class="sg-n">210g</div><div class="sg-l">Protein</div></div>
+    <div class="sg"><div class="sg-n">330g</div><div class="sg-l">Carbs</div></div>
+    <div class="sg"><div class="sg-n">85g</div><div class="sg-l">Fat</div></div>
+  </div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--sub);margin-bottom:10px">// RATION SCHEDULE :: SURPLUS PROTOCOL</div>
+  <div class="ration"><div><div class="r-name">Pre-mission fuel</div><div class="r-desc">Porridge, banana, 2 eggs, whey shake</div></div><div class="r-time">06:00</div></div>
+  <div class="ration"><div><div class="r-name">Post-mission recovery</div><div class="r-desc">White rice, chicken breast, fruit — fast digesting</div></div><div class="r-time" style="color:var(--red2)">09:30</div></div>
+  <div class="ration"><div><div class="r-name">Midday rations</div><div class="r-desc">Beef mince, potatoes, mixed veg, olive oil</div></div><div class="r-time" style="color:var(--khaki)">13:00</div></div>
+  <div class="ration"><div><div class="r-name">Afternoon rations</div><div class="r-desc">Greek yoghurt, granola, berries, nuts</div></div><div class="r-time" style="color:var(--sub)">16:30</div></div>
+  <div class="ration"><div><div class="r-name">Evening rations</div><div class="r-desc">Steak or salmon, sweet potato, greens</div></div><div class="r-time" style="color:var(--olive2)">19:30</div></div>
+</div>
+
+<div id="recipes" class="tab-panel">
+  <div class="recipe-mil">
+    <div class="rm-top">
+      <div class="rm-name">BEEF AND POTATO POWER BOWL</div>
+      <div class="rm-class">FIELD RATION :: MASS PROTOCOL :: 780 KCAL</div>
+      <div class="rm-macros">
+        <div class="rm-mac"><div class="rm-n">58g</div><div class="rm-l">Protein</div></div>
+        <div class="rm-mac"><div class="rm-n" style="color:var(--red2)">72g</div><div class="rm-l">Carbs</div></div>
+        <div class="rm-mac"><div class="rm-n" style="color:var(--khaki)">24g</div><div class="rm-l">Fat</div></div>
+      </div>
+    </div>
+    <div class="rm-body">
+      <div class="rm-ing-title">// INGREDIENTS</div>
+      <div class="rm-item"><span>95% lean beef mince</span><span style="color:var(--sub)">280g</span></div>
+      <div class="rm-item"><span>Sweet potato</span><span style="color:var(--sub)">300g</span></div>
+      <div class="rm-item"><span>Olive oil</span><span style="color:var(--sub)">1 tbsp</span></div>
+      <div class="rm-item"><span>Garlic, paprika, cumin</span><span style="color:var(--sub)">to taste</span></div>
+      <div class="rm-item"><span>Spinach, sour cream (light)</span><span style="color:var(--sub)">large handful, 2 tbsp</span></div>
+      <div class="rm-method">Dice sweet potato, roast at 200°C for 25 minutes with olive oil and paprika. Brown the beef with garlic, cumin, and black pepper — drain any excess fat. Combine in a bowl, add spinach until it wilts from the heat. Finish with sour cream. High calorie, high protein, genuinely filling. Built for a strength surplus.</div>
+    </div>
+  </div>
+</div>
+
+<div id="checkin" class="tab-panel">
+  <div style="font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--sub);margin-bottom:20px">// WEEK_05 FIELD REPORT :: CALEB REVIEWS ALL SUBMISSIONS</div>
+  <div class="ci-mil">
+    <div class="ci-label-mil">Training quality <span class="ci-score-mil" id="r1">8</span>/10</div>
+    <input type="range" class="ci-slider-mil" min="1" max="10" value="8" oninput="document.getElementById('r1').textContent=this.value">
+  </div>
+  <div class="ci-mil">
+    <div class="ci-label-mil">Nutrition compliance <span class="ci-score-mil" id="r2">9</span>/10</div>
+    <input type="range" class="ci-slider-mil" min="1" max="10" value="9" oninput="document.getElementById('r2').textContent=this.value">
+  </div>
+  <div class="ci-mil">
+    <div class="ci-label-mil">Sleep quality <span class="ci-score-mil" id="r3">7</span>/10</div>
+    <input type="range" class="ci-slider-mil" min="1" max="10" value="7" oninput="document.getElementById('r3').textContent=this.value">
+  </div>
+  <div class="ci-mil">
+    <div class="ci-label-mil">Energy levels <span class="ci-score-mil" id="r4">8</span>/10</div>
+    <input type="range" class="ci-slider-mil" min="1" max="10" value="8" oninput="document.getElementById('r4').textContent=this.value">
+  </div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--sub);margin:16px 0 6px">// ADDITIONAL FIELD NOTES</div>
+  <textarea class="ci-area-mil" placeholder="Report anything from this week. Injuries, life events, energy issues, wins. Caleb adjusts your programme based on this..."></textarea>
+  <button class="btn-mil">◈ Submit Field Report ◈</button>
+</div>
+
+<script>
+function sw(el,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');document.getElementById(id).classList.add('on');
+}
+document.querySelectorAll('.em-check').forEach(c=>c.addEventListener('click',()=>{
+  c.classList.toggle('done');c.textContent=c.classList.contains('done')?'✓':'';
+}));
+</script>
+</body>
+</html>
